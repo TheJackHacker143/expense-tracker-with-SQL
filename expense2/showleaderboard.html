@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-glow: rgba(79,70,229,0.18);
+            --gold: #f59e0b;
+            --silver: #94a3b8;
+            --bronze: #cd7c3a;
+            --accent2: #10b981;
+            --bg: #0f0f1a;
+            --bg2: #16162a;
+            --bg3: #1e1e35;
+            --card: rgba(255,255,255,0.04);
+            --card-border: rgba(255,255,255,0.08);
+            --card-hover: rgba(255,255,255,0.07);
+            --text: #f1f0ff;
+            --text-muted: #8b89a8;
+            --text-dim: #5a5875;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-pill: 50px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(245,158,11,0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 85%, rgba(79,70,229,0.1) 0%, transparent 45%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body > * { position: relative; z-index: 1; }
+
+        /* ===== NAVBAR ===== */
+        #topBar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: rgba(15,15,26,0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #backBtn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        #backBtn:hover {
+            background: var(--primary-glow);
+            border-color: var(--primary-light);
+            color: var(--text);
+        }
+
+        #navTitle {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold), #fcd34d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== MAIN ===== */
+        #mainContent {
+            max-width: 660px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* ===== PAGE HEADER ===== */
+        #pageHeader {
+            text-align: center;
+            margin-bottom: 36px;
+        }
+
+        #trophyIcon {
+            font-size: 52px;
+            display: block;
+            margin-bottom: 12px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50%       { transform: translateY(-8px); }
+        }
+
+        #pageHeader h1 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--gold) 0%, #fde68a 50%, var(--gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 6px;
+        }
+
+        #pageHeader p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== LOADING SPINNER ===== */
+        #loadingState {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--card-border);
+            border-top-color: var(--gold);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        #loadingState p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ===== TABLE WRAPPER ===== */
+        #leaderboardList {
+            margin-top: 0 !important;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== TABLE ===== */
+        #leaderboardTable {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        /* ===== THEAD ===== */
+        #leaderboardTable thead tr {
+            background: var(--bg3);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        #leaderboardTable thead th {
+            padding: 14px 24px;
+            font-family: var(--font-heading);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        #leaderboardTable thead th:first-child { text-align: left; width: 60%; }
+        #leaderboardTable thead th:last-child  { text-align: right; width: 40%; }
+
+        /* ===== TBODY ROWS ===== */
+        #leaderboardTable tbody tr {
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            transition: var(--transition);
+            animation: fadeIn 0.3s ease both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        #leaderboardTable tbody tr:last-child { border-bottom: none; }
+        #leaderboardTable tbody tr:hover { background: var(--card-hover); }
+
+        /* Top 3 row highlight */
+        #leaderboardTable tbody tr:nth-child(1) { background: rgba(245,158,11,0.06); }
+        #leaderboardTable tbody tr:nth-child(2) { background: rgba(148,163,184,0.04); }
+        #leaderboardTable tbody tr:nth-child(3) { background: rgba(205,124,58,0.04); }
+
+        /* ===== TD NAME ===== */
+        #leaderboardTable tbody td:first-child { padding: 16px 24px; text-align: left; }
+
+        .td-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .rank-badge {
+            font-size: 1.1rem;
+            width: 28px;
+            text-align: center;
+            flex-shrink: 0;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--text-dim);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-glow);
+            border: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        .user-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            letter-spacing: 0.2px;
+        }
+
+        #leaderboardTable tbody tr:nth-child(1) .user-name { color: var(--gold); }
+        #leaderboardTable tbody tr:nth-child(2) .user-name { color: var(--silver); }
+        #leaderboardTable tbody tr:nth-child(3) .user-name { color: var(--bronze); }
+
+        /* ===== TD AMOUNT ===== */
+        #leaderboardTable tbody td:last-child {
+            padding: 16px 24px;
+            text-align: right;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent2);
+            letter-spacing: 0.3px;
+        }
+
+        #leaderboardTable tbody tr:nth-child(1) td:last-child { color: var(--gold); }
+        #leaderboardTable tbody tr:nth-child(2) td:last-child { color: var(--silver); }
+        #leaderboardTable tbody tr:nth-child(3) td:last-child { color: var(--bronze); }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            #topBar { padding: 16px; }
+            #mainContent { padding: 24px 12px 48px; }
+            #pageHeader h1 { font-size: 1.5rem; }
+            #leaderboardTable thead th,
+            #leaderboardTable tbody td { padding: 12px 14px; }
+            .user-avatar { width: 30px; height: 30px; font-size: 0.75rem; }
+            .user-name { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div id="topBar">
+    <a id="backBtn" href="expense.html">← Back</a>
+    <span id="navTitle">🏆 Leaderboard</span>
+    <div style="width:80px"></div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div id="mainContent">
+
+    <!-- Header -->
+    <div id="pageHeader">
+        <span id="trophyIcon">🏆</span>
+        <h1>Top Spenders</h1>
+        <p>See how you rank among all users</p>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingState">
+        <div class="spinner"></div>
+        <p>Loading leaderboard...</p>
+    </div>
+
+    <!-- Table -->
+    <div id="leaderboardList" style="display:none;">
+        <table id="leaderboardTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Total Expense</th>
+                </tr>
+            </thead>
+            <tbody id="leaderboardBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="showleaderboard.js"></script>
+
+<!-- Style rows after JS fills the table -->
+<script>
+function styleRows() {
+    const medals = ["🥇", "🥈", "🥉"];
+    const rows = document.querySelectorAll("#leaderboardBody tr");
+
+    rows.forEach((row, i) => {
+        const cells = row.querySelectorAll("td");
+        if (cells.length < 2) return;
+
+        const nameText = cells[0].innerText.trim();
+        const initials = nameText.slice(0, 2).toUpperCase();
+        const rankIcon = i < 3
+            ? medals[i]
+            : `<span style="font-size:0.78rem;color:var(--text-dim)">#${i + 1}</span>`;
+
+        cells[0].innerHTML = `
+            <div class="td-name-wrap">
+                <div class="rank-badge">${rankIcon}</div>
+                <div class="user-avatar">${initials}</div>
+                <div class="user-name">${nameText}</div>
+            </div>
+        `;
+
+        row.style.animationDelay = `${i * 0.04}s`;
+    });
+
+    // Hide spinner, show table
+    document.getElementById("loadingState").style.display = "none";
+    document.getElementById("leaderboardList").style.display = "block";
+}
+
+// Watch for showleaderboard.js to populate the table
+const observer = new MutationObserver(() => {
+    const rows = document.querySelectorAll("#leaderboardBody tr");
+    if (rows.length > 0) {
+        styleRows();
+        observer.disconnect();
+    }
+});
+observer.observe(document.getElementById("leaderboardBody"), { childList: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Expenses</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #6366f1;
+            --primary-glow: rgba(79,70,229,0.18);
+            --accent: #06b6d4;
+            --accent2: #10b981;
+            --danger: #ef4444;
+            --gold: #f59e0b;
+            --bg: #0f0f1a;
+            --bg2: #16162a;
+            --bg3: #1e1e35;
+            --card: rgba(255,255,255,0.04);
+            --card-border: rgba(255,255,255,0.08);
+            --card-hover: rgba(255,255,255,0.07);
+            --text: #f1f0ff;
+            --text-muted: #8b89a8;
+            --text-dim: #5a5875;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-pill: 50px;
+            --shadow: 0 8px 32px rgba(0,0,0,0.4);
+            --font-heading: 'Syne', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(circle at 20% 20%, rgba(79,70,229,0.12) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(6,182,212,0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body > * { position: relative; z-index: 1; }
+
+        /* ===== NAVBAR ===== */
+        #topBar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 40px;
+            background: rgba(15,15,26,0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--card-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        #navLeft {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        #backBtn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        #backBtn:hover {
+            background: var(--primary-glow);
+            border-color: var(--primary-light);
+            color: var(--text);
+        }
+
+        #pageTitle {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 30%, var(--primary-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ===== MAIN ===== */
+        #mainContent {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* ===== STATS ROW ===== */
+        #statsRow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .stat-card {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-2px);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .stat-value.green { color: var(--accent2); }
+        .stat-value.purple { color: var(--primary-light); }
+        .stat-value.cyan { color: var(--accent); }
+
+        /* ===== CONTROLS ===== */
+        #controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        #controls h2 {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        #controlRight {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        #controls label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        #limitSelect {
+            background: var(--bg3);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius-sm);
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            padding: 7px 12px;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        #limitSelect:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        /* ===== EXPENSE LIST ===== */
+        #expenseList {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 200px;
+        }
+
+        .expense-item {
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: var(--radius);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            transition: var(--transition);
+            animation: fadeSlideIn 0.3s ease both;
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .expense-item:hover {
+            background: var(--card-hover);
+            border-color: rgba(255,255,255,0.12);
+            transform: translateX(4px);
+        }
+
+        .expense-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .expense-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-glow);
+            border: 1px solid rgba(99,102,241,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .expense-details { min-width: 0; }
+
+        .expense-category {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text);
+            margin-bottom: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .expense-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .expense-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        .expense-amount {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent2);
+            white-space: nowrap;
+        }
+
+        .delete-btn {
+            background: transparent;
+            color: var(--danger);
+            border: 1px solid rgba(239,68,68,0.25);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            box-shadow: 0 4px 12px rgba(239,68,68,0.35);
+        }
+
+        /* ===== EMPTY STATE ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+            border: 1px dashed var(--card-border);
+            border-radius: var(--radius);
+        }
+
+        .empty-state .empty-icon { font-size: 48px; margin-bottom: 16px; }
+        .empty-state p { font-size: 1rem; margin-bottom: 8px; color: var(--text-muted); }
+        .empty-state span { font-size: 0.85rem; }
+
+        /* ===== PAGINATION ===== */
+        #pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        #pagination button {
+            padding: 9px 20px;
+            border-radius: var(--radius-pill);
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        #pagination button:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+        }
+
+        #pagination span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ===== LOADING ===== */
+        #loadingState {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-dim);
+        }
+
+        .spinner {
+            width: 36px;
+            height: 36px;
+            border: 3px solid var(--card-border);
+            border-top-color: var(--primary-light);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            #topBar { padding: 16px 16px; }
+            #mainContent { padding: 24px 12px 48px; }
+            #statsRow { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+            .stat-card { padding: 14px 10px; }
+            .stat-value { font-size: 1.2rem; }
+            .stat-label { font-size: 0.68rem; }
+            .expense-item { padding: 14px 14px; }
+            .expense-icon { width: 36px; height: 36px; font-size: 15px; }
+            .expense-amount { font-size: 0.95rem; }
+        }
+
+        @media (max-width: 400px) {
+            #statsRow { grid-template-columns: repeat(3, 1fr); }
+            .expense-right { gap: 8px; }
+            .delete-btn { padding: 5px 10px; font-size: 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div id="topBar">
+    <div id="navLeft">
+        <a id="backBtn" href="expense.html">← Back</a>
+        <span id="pageTitle">My Expenses</span>
+    </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div id="mainContent">
+
+    <!-- Stats -->
+    <div id="statsRow">
+        <div class="stat-card">
+            <div class="stat-label">Total Spent</div>
+            <div class="stat-value green" id="totalAmount">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Expenses</div>
+            <div class="stat-value purple" id="totalCount">—</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">This Page</div>
+            <div class="stat-value cyan" id="pageCount">—</div>
+        </div>
+    </div>
+
+    <!-- Controls -->
+    <div id="controls">
+        <h2>All Expenses</h2>
+        <div id="controlRight">
+            <label for="limitSelect">Per page:</label>
+            <select id="limitSelect">
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingState">
+        <div class="spinner"></div>
+        <p>Loading expenses...</p>
+    </div>
+
+    <!-- Expense List -->
+    <div id="expenseList" style="display:none;"></div>
+
+    <!-- Pagination -->
+    <div id="pagination"></div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script>
+    const token = localStorage.getItem("token");
+    const API = "http://localhost:3000/expense";
+
+    if (!token) window.location.href = "loginpage.html";
+
+    let currentPage = 1;
+    let limit = 5;
+
+    // Category emoji map
+    function getCategoryEmoji(category) {
+        const map = {
+            food: "🍔", groceries: "🛒", travel: "✈️", transport: "🚗",
+            shopping: "🛍️", health: "💊", entertainment: "🎬",
+            education: "📚", rent: "🏠", utilities: "💡",
+            gym: "💪", coffee: "☕", bills: "📄"
+        };
+        const key = (category || "").toLowerCase();
+        for (const k in map) {
+            if (key.includes(k)) return map[k];
+        }
+        return "💸";
+    }
+
+    async function loadExpenses(page, lim) {
+        document.getElementById("loadingState").style.display = "block";
+        document.getElementById("expenseList").style.display = "none";
+
+        try {
+            const res = await axios.get(`${API}?page=${page}&limit=${lim}`, {
+                headers: { authorization: token }
+            });
+
+            if (currentPage > res.data.totalPages) {
+                currentPage = res.data.totalPages || 1;
+            }
+
+            renderExpenses(res.data.expenses);
+            renderPagination(res.data.currentPage, res.data.totalPages);
+            updateStats(res.data.expenses, res.data.totalCount);
+
+        } catch (err) {
+            console.log(err);
+            document.getElementById("loadingState").innerHTML = `
+                <div class="empty-icon">⚠️</div>
+                <p>Failed to load expenses</p>
+                <span>Check your connection and try again</span>
+            `;
+        }
+    }
+
+    function updateStats(expenses, totalCount) {
+        const pageTotal = expenses.reduce((sum, e) => sum + Number(e.expense || 0), 0);
+        document.getElementById("totalAmount").textContent = `Rs.${pageTotal.toLocaleString()}`;
+        document.getElementById("totalCount").textContent = totalCount || expenses.length;
+        document.getElementById("pageCount").textContent = expenses.length;
+    }
+
+    function renderExpenses(expenses) {
+        document.getElementById("loadingState").style.display = "none";
+        const list = document.getElementById("expenseList");
+        list.style.display = "flex";
+        list.innerHTML = "";
+
+        if (!expenses || expenses.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon">💸</div>
+                    <p>No expenses found</p>
+                    <span>Add your first expense from the main page</span>
+                </div>`;
+            return;
+        }
+
+        expenses.forEach((item, i) => {
+            const div = document.createElement("div");
+            div.className = "expense-item";
+            div.style.animationDelay = `${i * 0.05}s`;
+            div.innerHTML = `
+                <div class="expense-left">
+                    <div class="expense-icon">${getCategoryEmoji(item.category)}</div>
+                    <div class="expense-details">
+                        <div class="expense-category">${item.category}</div>
+                        <div class="expense-desc">${item.description}</div>
+                    </div>
+                </div>
+                <div class="expense-right">
+                    <div class="expense-amount">Rs. ${Number(item.expense).toLocaleString()}</div>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            `;
+
+            div.querySelector(".delete-btn").addEventListener("click", async () => {
+                if (!confirm("Delete this expense?")) return;
+                try {
+                    await axios.delete(`${API}/${item.id}`, { headers: { authorization: token } });
+                    div.style.opacity = "0";
+                    div.style.transform = "translateX(20px)";
+                    setTimeout(() => {
+                        div.remove();
+                        const remaining = document.querySelectorAll(".expense-item").length;
+                        if (remaining === 0 && currentPage > 1) currentPage--;
+                        loadExpenses(currentPage, limit);
+                    }, 250);
+                } catch (err) { console.log(err); }
+            });
+
+            list.appendChild(div);
+        });
+    }
+
+    function renderPagination(current, total) {
+        const div = document.getElementById("pagination");
+        div.innerHTML = "";
+        if (total <= 1) return;
+
+        if (current > 1) {
+            const prev = document.createElement("button");
+            prev.innerText = "← Prev";
+            prev.onclick = () => { currentPage--; loadExpenses(currentPage, limit); };
+            div.appendChild(prev);
+        }
+
+        const span = document.createElement("span");
+        span.innerText = `Page ${current} of ${total}`;
+        div.appendChild(span);
+
+        if (current < total) {
+            const next = document.createElement("button");
+            next.innerText = "Next →";
+            next.onclick = () => { currentPage++; loadExpenses(currentPage, limit); };
+            div.appendChild(next);
+        }
+    }
+
+    document.getElementById("limitSelect").addEventListener("change", function() {
+        limit = Number(this.value);
+        currentPage = 1;
+        loadExpenses(currentPage, limit);
+    });
+
+    loadExpenses(currentPage, limit);
+</script>
+
+</body>
+</html>

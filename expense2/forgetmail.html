@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forget Mail</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+.container{
+    background:white;
+    padding:35px;
+    border-radius:12px;
+    border:3px solid #2575fc;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    width:300px;
+}
+
+h3{
+    color:#2575fc;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    width:90%;
+    margin-top:10px;
+    border-radius:6px;
+    border:2px solid #ccc;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus{
+    border-color:#2575fc;
+    box-shadow:0 0 5px #2575fc;
+}
+
+button{
+    margin-top:18px;
+    padding:10px 25px;
+    border:none;
+    background:linear-gradient(45deg,#2575fc,#6a11cb);
+    color:white;
+    border-radius:6px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h3>Please Enter Your Registered Email</h3>
+
+    <form id="forgotMailForm">
+        <input id="email" type="email" placeholder="Enter your email" required>
+        <br>
+        <button id="sendmail" type="submit">Send Mail</button>
+    </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+<script src="forgetmail.js"></script>
+
+</body>
+</html>

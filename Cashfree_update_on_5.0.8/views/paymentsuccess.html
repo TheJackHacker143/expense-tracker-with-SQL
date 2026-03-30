@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payment Success</title>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+  <h2>Verifying Payment...</h2>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get("order_id");
+
+    async function verifyPayment() {
+      try {
+        const response = await axios.get(
+          `http://localhost:3000/payment-status/${orderId}`,
+          {
+            headers: { authorization: token }
+          }
+        );
+
+        if (response.data.orderStatus === "Success") {
+          await axios.put(
+            "http://localhost:3000/premium/updateStatus",
+            { isPremiumUser: true },
+            {
+              headers: { authorization: token }
+            }
+          );
+
+          alert("Payment Successful 🎉 Premium Activated");
+          window.location.href = "/expense2/expense.html";
+        } else {
+          alert("Payment Failed ❌");
+        }
+
+      } catch (err) {
+        console.log(err);
+      }
+    }
+
+    verifyPayment();
+  </script>
+</body>
+</html>

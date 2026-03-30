@@ -1,0 +1,887 @@
+/* ============================================
+   EXPENSE TRACKER - PREMIUM UI
+   Clean, Modern, Professional Design
+   ============================================ */
+
+   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap');
+
+   /* ============ CSS VARIABLES ============ */
+   :root {
+     --primary: #4f46e5;
+     --primary-light: #6366f1;
+     --primary-glow: rgba(79, 70, 229, 0.18);
+     --accent: #06b6d4;
+     --accent2: #10b981;
+     --danger: #ef4444;
+     --danger-light: #fef2f2;
+     --gold: #f59e0b;
+   
+     --bg: #0f0f1a;
+     --bg2: #16162a;
+     --bg3: #1e1e35;
+     --card: rgba(255,255,255,0.04);
+     --card-border: rgba(255,255,255,0.08);
+     --card-hover: rgba(255,255,255,0.07);
+   
+     --text: #f1f0ff;
+     --text-muted: #8b89a8;
+     --text-dim: #5a5875;
+   
+     --radius: 16px;
+     --radius-sm: 10px;
+     --radius-pill: 50px;
+     --shadow: 0 8px 32px rgba(0,0,0,0.4);
+     --shadow-glow: 0 0 40px rgba(79,70,229,0.2);
+   
+     --font-heading: 'Syne', sans-serif;
+     --font-body: 'DM Sans', sans-serif;
+   
+     --transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+   }
+   
+   /* ============ RESET ============ */
+   *, *::before, *::after {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+   }
+   
+   /* ============ BODY ============ */
+   body {
+     font-family: var(--font-body);
+     background: var(--bg);
+     color: var(--text);
+     min-height: 100vh;
+     padding: 0 0 60px 0;
+     overflow-x: hidden;
+   }
+   
+   /* Animated background dots */
+   body::before {
+     content: '';
+     position: fixed;
+     inset: 0;
+     background-image:
+       radial-gradient(circle at 20% 20%, rgba(79,70,229,0.12) 0%, transparent 50%),
+       radial-gradient(circle at 80% 80%, rgba(6,182,212,0.08) 0%, transparent 50%),
+       radial-gradient(circle at 50% 50%, rgba(16,185,129,0.05) 0%, transparent 60%);
+     pointer-events: none;
+     z-index: 0;
+   }
+   
+   body > * { position: relative; z-index: 1; }
+   
+   /* ============ TOP BAR ============ */
+   #topBar {
+     display: flex;
+     align-items: center;
+     justify-content: space-between;
+     padding: 24px 40px;
+     background: rgba(15,15,26,0.85);
+     backdrop-filter: blur(20px);
+     border-bottom: 1px solid var(--card-border);
+     position: sticky;
+     top: 0;
+     z-index: 100;
+   }
+   
+   /* ============ HEADER / LOGO ============ */
+   #header {
+     font-family: var(--font-heading);
+     font-size: 1.5rem;
+     font-weight: 800;
+     letter-spacing: -0.5px;
+     color: var(--text);
+     background: none;
+     padding: 0;
+     border-radius: 0;
+     width: auto;
+     margin: 0;
+     box-shadow: none;
+     text-align: left;
+   
+     background: linear-gradient(135deg, #fff 30%, var(--primary-light));
+     -webkit-background-clip: text;
+     -webkit-text-fill-color: transparent;
+     background-clip: text;
+   }
+   
+   #header::before {
+     content: '💰 ';
+     -webkit-text-fill-color: initial;
+   }
+   
+   /* ============ TOP RIGHT BUTTONS ============ */
+   #topRight {
+     position: static;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+   }
+   
+   /* ============ BUTTON BASE ============ */
+   button {
+     font-family: var(--font-body);
+     font-size: 0.875rem;
+     font-weight: 500;
+     border: none;
+     cursor: pointer;
+     transition: var(--transition);
+     outline: none;
+   }
+   
+   button:active { transform: scale(0.97); }
+   
+   /* ============ PREMIUM BUTTON ============ */
+   #premium {
+     background: linear-gradient(135deg, #f59e0b, #fbbf24);
+     color: #1a0a00;
+     padding: 9px 18px;
+     border-radius: var(--radius-pill);
+     font-weight: 600;
+     font-size: 0.8rem;
+     letter-spacing: 0.3px;
+     box-shadow: 0 4px 16px rgba(245,158,11,0.3);
+     display: flex;
+     align-items: center;
+     gap: 6px;
+   }
+   
+   #premium::before { content: '⭐'; font-size: 14px; }
+   
+   #premium:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(245,158,11,0.45);
+   }
+   
+   /* ============ LOGOUT BUTTON ============ */
+   #logout {
+     background: gold;
+     color: black;
+     padding: 9px 18px;
+     border-radius: var(--radius-pill);
+     font-weight: 500;
+     font-style: bold;
+     border: 3px solid var(--danger);
+   }
+   
+   #logout:hover {
+     background: rgba(239,68,68,0.1);
+     color: #f87171;
+     border-color: rgba(239,68,68,0.3);
+   }
+   
+   /* ============ MAIN CONTENT WRAPPER ============ */
+   #mainContent {
+     max-width: 640px;
+     margin: 0 auto;
+     padding: 40px 20px 60px 20px;
+   }
+   
+   /* ============ ACTION BAR (leaderboard + download buttons) ============ */
+   #actionBar {
+     display: flex;
+     gap: 10px;
+     margin: 24px 0 0 0;
+     flex-wrap: wrap;
+   }
+   
+   /* ============ LIST HEADER (label + select row) ============ */
+   #listHeader {
+     display: flex;
+     align-items: center;
+     gap: 12px;
+     margin: 24px 0 12px 0;
+   }
+   
+   #listHeader label {
+     color: var(--text-muted);
+     font-size: 0.85rem;
+     font-weight: 500;
+     margin: 0;
+   }
+   
+   /* ============ FORM CARD ============ */
+   #postForm {
+     max-width: 100%;
+     margin: 0 !important;
+     padding: 32px !important;
+     background: var(--card) !important;
+     backdrop-filter: blur(20px);
+     border: 1px solid var(--card-border) !important;
+     border-radius: var(--radius) !important;
+     box-shadow: var(--shadow), var(--shadow-glow) !important;
+   }
+   
+   /* ============ FORM LABELS ============ */
+   #jagan label,
+   #jagan > br + *,
+   form label {
+     color: var(--text-muted);
+   }
+   
+   /* Override Bootstrap label from JS */
+   #postForm .card { background: transparent !important; border: none !important; box-shadow: none !important; }
+   
+   /* Label text (the ALL CAPS text before each input) */
+   #jagan {
+     display: flex;
+     flex-direction: column;
+     gap: 6px;
+   }
+   
+   /* Style the plain text nodes (EXPENSE:, DESCRIPTION:, CATEGORY:) */
+   #jagan br { display: none; }
+   
+   /* ============ INPUTS ============ */
+   input[type="text"],
+   input[type="email"],
+   input[type="password"],
+   select,
+   #prompt {
+     width: 100%;
+     padding: 12px 16px;
+     background: var(--bg3);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius-sm);
+     color: var(--text);
+     font-family: var(--font-body);
+     font-size: 0.95rem;
+     transition: var(--transition);
+     margin: 6px 0 16px 0;
+     display: block;
+   }
+   
+   input[type="text"]:focus,
+   select:focus,
+   #prompt:focus {
+     outline: none;
+     border-color: var(--primary-light);
+     background: var(--primary-light);
+     box-shadow: 0 0 0 3px var(--primary-glow);
+   }
+   
+   input::placeholder,
+   #prompt::placeholder {
+     color: var(--text-dim);
+   }
+   
+   /* Bootstrap form-control override */
+   .form-control,
+   .form-select {
+     background-color: var(--bg3) !important;
+     border-color: var(--card-border) !important;
+     color: var(--text) !important;
+     border-radius: var(--radius-sm) !important;
+   }
+   
+   .form-control:focus,
+   .form-select:focus {
+     background-color: rgba(99,102,241,0.08) !important;
+     border-color: var(--primary-light) !important;
+     box-shadow: 0 0 0 3px var(--primary-glow) !important;
+     color: var(--text) !important;
+   }
+   
+   /* ============ ADD BUTTON ============ */
+   #add {
+     width: 100%;
+     padding: 13px;
+     background: linear-gradient(135deg, var(--primary), var(--accent));
+     border: none;
+     color: white;
+     border-radius: var(--radius-sm);
+     font-size: 0.95rem;
+     font-weight: 600;
+     letter-spacing: 0.3px;
+     margin-top: 4px;
+     box-shadow: 0 4px 20px rgba(79,70,229,0.4);
+     position: relative;
+     overflow: hidden;
+   }
+   
+   #add::after {
+     content: '';
+     position: absolute;
+     inset: 0;
+     background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+     opacity: 0;
+     transition: var(--transition);
+   }
+   
+   #add:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 32px rgba(79,70,229,0.5);
+   }
+   
+   #add:hover::after { opacity: 1; }
+   
+   /* Bootstrap btn override */
+   .btn-primary {
+     background: linear-gradient(135deg, var(--primary), var(--accent)) !important;
+     border: none !important;
+     box-shadow: 0 4px 20px rgba(79,70,229,0.4) !important;
+   }
+   
+   /* ============ BOTTOM BUTTONS (leaderboard, download, ai) ============ */
+   #leaderboardBtn,
+   #downloadBtn,
+   #ai {
+     padding: 10px 20px;
+     border-radius: var(--radius-sm);
+     font-size: 0.85rem;
+     font-weight: 600;
+     letter-spacing: 0.3px;
+     color: white !important;
+     margin: 4px;
+     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+   }
+   
+   #leaderboardBtn {
+     background: linear-gradient(135deg, #7c3aed, #a855f7);
+     box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+   }
+   
+   #leaderboardBtn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(124,58,237,0.5);
+   }
+   
+   #downloadBtn {
+     background: linear-gradient(135deg, #059669, #10b981);
+     box-shadow: 0 4px 16px rgba(5,150,105,0.35);
+   }
+   
+   #downloadBtn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(5,150,105,0.5);
+   }
+   
+   #ai {
+     background: linear-gradient(135deg, var(--primary), var(--primary-light));
+     box-shadow: 0 4px 16px rgba(79,70,229,0.35);
+   }
+   
+   #ai:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(79,70,229,0.5);
+   }
+   
+   /* Button row wrapper */
+   #leaderboardBtn,
+   #downloadBtn {
+     display: inline-flex;
+     align-items: center;
+     gap: 6px;
+   }
+   
+   #leaderboardBtn::before { content: '🏆'; font-size: 14px; }
+   #downloadBtn::before { content: '⬇️'; font-size: 14px; }
+   
+   /* ============ GEMINI FORM ============ */
+   #gemini-form {
+     max-width: 100%;
+     margin: 24px 0 0 0;
+     padding: 28px 32px;
+     background: var(--card);
+     backdrop-filter: blur(20px);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius);
+     box-shadow: var(--shadow);
+     text-align: left !important;
+   }
+   
+   #gemini-form h1 {
+     font-family: var(--font-heading);
+     font-size: 1.2rem;
+     font-weight: 700;
+     color: var(--text);
+     margin-bottom: 16px;
+     display: flex;
+     align-items: center;
+     gap: 8px;
+   }
+   
+   #gemini-form h1::before { content: '✨'; font-size: 18px; }
+   
+   #prompt {
+     margin: 0 0 14px 0;
+     background: var(--bg3);
+     border: 1px solid var(--card-border);
+   }
+   
+   /* ============ RESPONSE TEXT ============ */
+   #response {
+     max-width: 100%;
+     margin: 16px 0;
+     padding: 16px 20px;
+     background: rgba(6,182,212,0.06);
+     border: 1px solid rgba(6,182,212,0.15);
+     border-radius: var(--radius-sm);
+     color: #a5f3fc;
+     font-size: 0.9rem;
+     line-height: 1.6;
+     display: block;
+   }
+   
+   #response:empty { display: none; }
+   
+   /* ============ HR DIVIDER ============ */
+   hr {
+     border: none;
+     border-top: 1px solid var(--card-border);
+     max-width: 100%;
+     margin: 8px 0 0 0;
+   }
+   
+   /* ============ EXPENSE LIST ============ */
+   #expenseList {
+     max-width: 100%;
+     margin: 0;
+     display: flex;
+     flex-direction: column;
+     gap: 10px;
+     padding: 0 0 8px 0;
+   }
+   
+   /* ============ EXPENSE ITEM CARD ============ */
+   .expense-item {
+     width: 100%;
+     margin: 0;
+     padding: 16px 20px;
+     background: var(--card);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius-sm);
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     gap: 12px;
+     transition: var(--transition);
+     animation: fadeSlideIn 0.3s ease both;
+   }
+   
+   @keyframes fadeSlideIn {
+     from { opacity: 0; transform: translateY(8px); }
+     to { opacity: 1; transform: translateY(0); }
+   }
+   
+   .expense-item:hover {
+     background: var(--card-hover);
+     border-color: rgba(255,255,255,0.12);
+     transform: translateX(4px);
+   }
+   
+   .expense-item span {
+     font-size: 0.9rem;
+     color: var(--text-muted);
+     line-height: 1.5;
+   }
+   
+   .expense-item span strong {
+     color: var(--text);
+     font-weight: 600;
+     font-size: 0.95rem;
+   }
+   
+   /* New structured card layout */
+   .expense-info {
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     flex-wrap: wrap;
+     flex: 1;
+   }
+   
+   .expense-category {
+     font-weight: 600;
+     color: var(--text);
+     background: var(--primary-glow);
+     border: 1px solid rgba(99,102,241,0.25);
+     padding: 3px 10px;
+     border-radius: var(--radius-pill);
+     font-size: 0.8rem;
+     letter-spacing: 0.3px;
+   }
+   
+   .expense-amount {
+     font-weight: 700;
+     font-size: 0.95rem;
+     color: var(--accent2);
+     font-family: var(--font-heading);
+   }
+   
+   .expense-desc {
+     font-size: 0.85rem;
+     color: var(--text-muted);
+   }
+   
+   /* Empty state */
+   .empty-state {
+     text-align: center;
+     padding: 40px 20px;
+     color: var(--text-dim);
+     font-size: 0.9rem;
+     border: 1px dashed var(--card-border);
+     border-radius: var(--radius);
+   }
+   
+   /* ============ DELETE BUTTON ============ */
+   .delete-btn {
+     background: transparent;
+     color: var(--danger);
+     border: 1px solid rgba(239,68,68,0.3);
+     padding: 6px 14px;
+     border-radius: var(--radius-sm);
+     font-size: 0.8rem;
+     font-weight: 600;
+     white-space: nowrap;
+     flex-shrink: 0;
+     transition: var(--transition);
+   }
+   
+   .delete-btn:hover {
+     background: var(--danger);
+     color: white;
+     border-color: var(--danger);
+     box-shadow: 0 4px 12px rgba(239,68,68,0.35);
+     transform: none;
+   }
+   
+   /* ============ LIMIT SELECT ============ */
+   label[for="limitSelect"] {
+     display: inline;
+     color: var(--text-muted);
+     font-size: 0.85rem;
+     font-weight: 500;
+     padding: 0;
+     margin: 0;
+   }
+   
+   #limitSelect {
+     max-width: 120px;
+     margin: 0;
+     display: inline-block;
+     padding: 8px 12px;
+     background: var(--bg3);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius-sm);
+     color: var(--text);
+     font-size: 0.85rem;
+     cursor: pointer;
+   }
+   
+   /* Bootstrap w-auto override */
+   .w-auto { width: auto !important; }
+   
+   /* ============ PAGINATION ============ */
+   #pagination {
+     max-width: 100%;
+     margin: 16px 0 0 0;
+     display: flex;
+     align-items: center;
+     gap: 10px;
+     padding: 4px;
+   }
+   
+   #pagination button {
+     padding: 8px 18px;
+     border-radius: var(--radius-pill);
+     background: var(--card);
+     border: 1px solid var(--card-border);
+     color: var(--text-muted);
+     font-size: 0.85rem;
+     font-weight: 500;
+     transition: var(--transition);
+   }
+   
+   #pagination button:hover {
+     background: var(--primary);
+     color: white;
+     border-color: var(--primary);
+     box-shadow: 0 4px 16px rgba(79,70,229,0.4);
+   }
+   
+   /* Bootstrap pagination overrides */
+   .btn-outline-primary {
+     color: var(--text-muted) !important;
+     border-color: var(--card-border) !important;
+     background: var(--card) !important;
+     border-radius: var(--radius-pill) !important;
+   }
+   
+   .btn-outline-primary:hover {
+     background: var(--primary) !important;
+     border-color: var(--primary) !important;
+     color: white !important;
+   }
+   
+   #pagination .fw-bold {
+     color: var(--text-muted);
+     font-size: 0.85rem;
+   }
+   
+   /* ============ BUTTON ROW (leaderboard + download) ============ */
+   /* These are direct children of body — add spacing */
+   body > #leaderboardBtn,
+   body > #downloadBtn {
+     display: inline-flex;
+   }
+   
+   /* Wrapper styling for the button group */
+   #leaderboardBtn,
+   #downloadBtn {
+     margin-top: 0;
+   }
+   
+   /* Create visual section for action buttons */
+   body > button + button {
+     margin-left: 4px;
+   }
+   
+   /* ============ SCROLLBAR ============ */
+   ::-webkit-scrollbar { width: 6px; }
+   ::-webkit-scrollbar-track { background: var(--bg); }
+   ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 4px; }
+   ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+   
+   @media (max-width: 768px) {
+     #topBar {
+       padding: 16px 20px;
+       flex-wrap: wrap;
+       gap: 12px;
+     }
+   
+     #header { font-size: 1.2rem; }
+     #topRight { gap: 8px; }
+   
+     #premium { padding: 8px 14px; font-size: 0.75rem; }
+   
+     #mainContent { padding: 24px 16px 48px 16px; }
+   
+     #gemini-form { padding: 22px 20px; }
+   }
+   
+   @media (max-width: 480px) {
+     #topBar { padding: 14px 16px; }
+     #header { font-size: 1.1rem; }
+     #topRight { flex-wrap: wrap; gap: 6px; }
+     #premium, #logout { padding: 7px 12px; font-size: 0.75rem; }
+   
+     #mainContent { padding: 16px 12px 48px 12px; }
+   
+     #postForm { padding: 20px 16px !important; border-radius: var(--radius-sm) !important; }
+   
+     .expense-item { padding: 14px 16px; gap: 8px; }
+     .expense-item span { font-size: 0.85rem; }
+     .delete-btn { padding: 5px 10px; font-size: 0.75rem; }
+   
+     #gemini-form { padding: 18px 16px; border-radius: var(--radius-sm); }
+     #gemini-form h1 { font-size: 1rem; }
+   
+     #leaderboardBtn, #downloadBtn { padding: 9px 14px; font-size: 0.8rem; }
+   
+     #pagination { flex-wrap: wrap; }
+   }
+   
+   /* ============ LOADING ANIMATION ============ */
+   @keyframes shimmer {
+     0% { background-position: -200% 0; }
+     100% { background-position: 200% 0; }
+   }
+   
+   /* ============ FOCUS VISIBLE ============ */
+   button:focus-visible {
+     outline: 2px solid var(--primary-light);
+     outline-offset: 2px;
+   }
+   
+   /* ============ SELECTION COLOR ============ */
+   ::selection {
+     background: var(--primary-glow);
+     color: white;
+   }
+   
+   /* ============ HAMBURGER BUTTON ============ */
+   #hamburger {
+     display: none;
+     flex-direction: column;
+     justify-content: center;
+     gap: 5px;
+     width: 36px;
+     height: 36px;
+     padding: 6px;
+     background: transparent;
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius-sm);
+     cursor: pointer;
+     transition: var(--transition);
+   }
+   
+   #hamburger span {
+     display: block;
+     width: 100%;
+     height: 2px;
+     background: var(--text-muted);
+     border-radius: 2px;
+     transition: var(--transition);
+   }
+   
+   #hamburger:hover {
+     border-color: var(--primary-light);
+     background: var(--primary-glow);
+   }
+   
+   #hamburger:hover span {
+     background: var(--primary-light);
+   }
+   
+   /* ============ MOBILE DROPDOWN MENU ============ */
+   #mobileMenu {
+     position: absolute;
+     top: 70px;
+     right: 16px;
+     background: var(--bg2);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius);
+     padding: 8px;
+     min-width: 220px;
+     z-index: 999;
+     box-shadow: var(--shadow);
+     display: flex;
+     flex-direction: column;
+     gap: 4px;
+     animation: dropDown 0.2s cubic-bezier(0.4,0,0.2,1);
+   }
+   
+   @keyframes dropDown {
+     from { opacity: 0; transform: translateY(-10px); }
+     to   { opacity: 1; transform: translateY(0); }
+   }
+   
+   #mobileMenu.hidden {
+     display: none;
+   }
+   
+   .mob-btn {
+     width: 100%;
+     text-align: left;
+     padding: 11px 16px;
+     background: transparent;
+     border: none;
+     border-radius: var(--radius-sm);
+     color: var(--text-muted);
+     font-size: 0.9rem;
+     font-weight: 500;
+     transition: var(--transition);
+     cursor: pointer;
+   }
+   
+   .mob-btn:hover {
+     background: var(--card-hover);
+     color: var(--text);
+   }
+   
+   .mob-logout {
+     color: #f87171;
+     border-top: 1px solid var(--card-border);
+     margin-top: 4px;
+     padding-top: 12px;
+   }
+   
+   .mob-logout:hover {
+     background: rgba(239,68,68,0.1);
+     color: #fca5a5;
+   }
+   
+   /* ============ SHOW HAMBURGER ON MOBILE ============ */
+   @media (max-width: 768px) {
+     #topRight {
+       display: none !important;
+     }
+     #hamburger {
+       display: flex;
+     }
+     #topBar {
+       position: relative;
+     }
+   }
+   
+   /* ============ FIX: Hide mobile menu on desktop ============ */
+   #mobileMenu {
+     display: none;
+   }
+   
+   #mobileMenu.open {
+     display: flex;
+   }
+   
+   /* ============ FIX: Push right buttons more to right ============ */
+   #topRight {
+     margin-left: auto;
+     padding-right: 8px;
+   }
+   
+   /* ============ SHOW EXPENSES BUTTON ============ */
+   #showExpensesBtn {
+     width: 100%;
+     margin: 20px 0 0 0;
+     padding: 14px;
+     background: transparent;
+     border: 2px dashed rgba(99,102,241,0.4);
+     border-radius: var(--radius);
+     color: var(--primary-light);
+     font-family: var(--font-body);
+     font-size: 1rem;
+     font-weight: 600;
+     cursor: pointer;
+     transition: var(--transition);
+     letter-spacing: 0.3px;
+   }
+   
+   #showExpensesBtn:hover {
+     background: var(--primary-glow);
+     border-color: var(--primary-light);
+     border-style: solid;
+     transform: translateY(-2px);
+     box-shadow: 0 8px 24px rgba(79,70,229,0.25);
+   }
+   
+   /* ============ AI SUGGESTION BOX ============ */
+   .suggest-wrap {
+     position: relative;
+     width: 100%;
+   }
+   
+   .suggest-box {
+     display: none;
+     position: absolute;
+     top: calc(100% + 4px);
+     left: 0;
+     right: 0;
+     background: var(--bg2);
+     border: 1px solid var(--card-border);
+     border-radius: var(--radius-sm);
+     z-index: 200;
+     overflow: hidden;
+     box-shadow: var(--shadow);
+     animation: dropDown 0.15s ease;
+   }
+   
+   .suggest-item {
+     padding: 11px 16px;
+     font-size: 0.88rem;
+     color: var(--text-muted);
+     cursor: pointer;
+     transition: var(--transition);
+     border-bottom: 1px solid rgba(255,255,255,0.04);
+   }
+   
+   .suggest-item:last-child {
+     border-bottom: none;
+   }
+   
+   .suggest-item:hover {
+     background: var(--primary-glow);
+     color: var(--text);
+     padding-left: 20px;
+   }
